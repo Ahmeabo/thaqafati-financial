@@ -151,11 +151,11 @@
 <footer style="padding:0 32px 25px;text-align:center;color:#8795a3;font-size:10px">ثقافتي المالية © 2026 — منصة مجانية للتعلم والإدارة المالية</footer>
 <div class="modal-backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-modal"><div class="eyebrow" id="guideKicker">دليل المبتدئين</div><h2 id="guideTitle">مرحباً بك في ثقافتي المالية</h2><div class="guide-progress"><i id="guideProgress" style="width:25%"></i></div><p id="guideText"></p><div class="help-example" id="guideExample"></div><div class="modal-actions"><button class="btn outline" id="guideSkip">إغلاق</button><button class="btn" id="guideNext">ابدأ</button></div></div></div>
 </main></div>
+<script src="storage.js"></script>
 <script>
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-JO',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.أ';
-let data={transactions:[],budgets:[],projects:[]};
-try{const saved=JSON.parse(localStorage.getItem('thaqafatiFinancialData')||'null');if(saved)data={...data,...saved}}catch(e){}
-function persist(){try{localStorage.setItem('thaqafatiFinancialData',JSON.stringify(data))}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
+let data=window.AppStorage.load();
+function persist(){try{window.AppStorage.save(data)}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
 const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',calculators:'الحاسبات المالية',backup:'النسخ الاحتياطي والتقارير',about:'عن المنصة'};
 function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
