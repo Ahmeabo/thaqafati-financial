@@ -125,8 +125,21 @@
 <section class="page" id="page-academy">
  <div class="page-head"><div><div class="eyebrow">تعلم وطبّق</div><h1>أكاديمية الثقافة المالية</h1><p>تعرف على المفاهيم المالية الأساسية خطوة بخطوة.</p></div><button class="help-btn" data-help="academy">؟ كيف أستفيد من الأكاديمية؟</button></div>
  <p class="inline-help">ابدأ بالمحور الأول، واقرأ الدرس ثم انتقل إلى الاختبارات لمراجعة ما تعلمته. الدروس تمهيدية ومصممة بلغة مبسطة.</p>
- <div class="grid lesson-grid" id="lessonList"></div>
- <div class="notice">المحتوى التعليمي في هذه النسخة تمهيدي، ويمكن توسيعه بدروس وأنشطة تفصيلية ضمن مراحل تطوير المنصة.</div>
+  <article class="card" style="margin-bottom:16px">
+   <div class="eyebrow">درس تطبيقي كامل · الموازنة الشخصية</div><h2 style="font-size:19px;margin:5px 0 8px">كيف تخطط لموازنة شهرية بدخل 600 دينار؟</h2>
+   <p class="inline-help">هدف الدرس: أن تحصر دخلك، وتصنف نفقاتك، وتحدد مبلغاً للادخار، ثم تتحقق من أن مجموع التوزيع لا يتجاوز دخلك.</p>
+   <h3 style="font-size:14px">1. اكتب دخلك الشهري</h3><p>اجمع مصادر الدخل المتوقع خلال الشهر، مثل الراتب أو العمل الحر أو المبيعات. استخدم الدخل الصافي المتاح بعد الاستقطاعات.</p>
+   <h3 style="font-size:14px">2. صنّف النفقات</h3><p>قسّم المصروفات إلى احتياجات أساسية مثل السكن والطعام والمواصلات، ورغبات أو مصروفات اختيارية، ثم خصص مبلغاً للادخار والأهداف بحسب قدرتك.</p>
+   <h3 style="font-size:14px">3. مثال محلول</h3>
+   <div class="table-wrap"><table style="min-width:0"><thead><tr><th>البند</th><th>المبلغ</th><th>النسبة</th></tr></thead><tbody><tr><td>الاحتياجات الأساسية</td><td>300 د.أ</td><td>50%</td></tr><tr><td>الرغبات</td><td>180 د.أ</td><td>30%</td></tr><tr><td>الادخار والأهداف</td><td>120 د.أ</td><td>20%</td></tr><tr><th>الإجمالي</th><th>600 د.أ</th><th>100%</th></tr></tbody></table></div>
+   <p>مجموع التوزيع يساوي الدخل تماماً، لذلك لا يوجد عجز أو مبلغ متبقٍ. النسب إرشادية وليست إلزامية؛ عدّلها حسب ظروفك والتزاماتك.</p>
+   <h3 style="font-size:14px">4. طبّق بنفسك</h3>
+   <div class="form-grid"><div class="field"><label for="lessonIncome">دخلك الشهري (د.أ)</label><input id="lessonIncome" type="number" min="0" step=".01" value="600"></div><div class="field"><label for="lessonNeeds">الاحتياجات الأساسية (د.أ)</label><input id="lessonNeeds" type="number" min="0" step=".01" value="300"></div><div class="field"><label for="lessonWants">الرغبات (د.أ)</label><input id="lessonWants" type="number" min="0" step=".01" value="180"></div><div class="field"><label for="lessonSaving">الادخار والأهداف (د.أ)</label><input id="lessonSaving" type="number" min="0" step=".01" value="120"></div></div>
+   <button class="btn" id="lessonBudgetCheck" type="button" style="margin-top:12px">تحقق من موازنَتي</button><div id="lessonBudgetResult" class="tool-result" aria-live="polite">عدّل الأرقام ثم اضغط على زر التحقق.</div>
+   <h3 style="font-size:14px">5. راجع وعدّل</h3><p>إذا ظهر عجز، خفّض بعض المصروفات الاختيارية أو أعد ترتيب الأولويات. وإذا ظهر فائض، قرر إن كان الأنسب توجيهه إلى الادخار أو هدف مالي محدد. راجع الموازنة خلال الشهر وحدّثها عند تغير دخلك أو نفقاتك.</p>
+  </article>
+  <div class="grid lesson-grid" id="lessonList"></div>
+  <div class="notice">الدروس والتمارين تعليمية. استخدم أرقاماً افتراضية عند التجربة، ولا تدخل بيانات حساسة على جهاز مشترك.</div>
 </section>
 <section class="page" id="page-quiz">
  <div class="page-head"><div><div class="eyebrow">قيّم معرفتك</div><h1>اختبر معلوماتك المالية</h1><p>أسئلة قصيرة تساعدك على مراجعة المفاهيم الأساسية.</p></div></div>
@@ -209,6 +222,7 @@ $('importBackupFile').onchange=async e=>{const file=e.target.files&&e.target.fil
 $('exportSummaryCsv').onclick=()=>exportCsv('thaqafati-summary.csv',reportRows());
 $('exportTransactionsCsv').onclick=()=>exportCsv('thaqafati-transactions.csv',[['التاريخ','النوع','التصنيف','الملاحظات','المبلغ (د.أ)'],...data.transactions.map(x=>[x.date,x.type==='income'?'دخل':'مصروف',x.category,x.note,x.amount.toFixed(2)])]);
 $('printReport').onclick=()=>{$('printReportDate').textContent='تاريخ التقرير: '+new Date().toLocaleDateString('ar-JO');$('printReportContent').innerHTML='<h3>الملخص المالي</h3><table><tbody>'+reportRows().slice(1).map(x=>'<tr><th>'+esc(x[0])+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table><h3>الحركات المالية</h3><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظات</th><th>المبلغ</th></tr></thead><tbody>'+data.transactions.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+(x.type==='income'?'دخل':'مصروف')+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.note||'—')+'</td><td>'+money(x.amount)+'</td></tr>').join('')+'</tbody></table>'+(data.projects.length?'<h3>المشاريع</h3><table><tbody>'+data.projects.map(p=>'<tr><td>'+esc(p.name)+'</td><td>الإيرادات: '+money(p.revenue)+'</td><td>التكاليف: '+money(p.materials+p.operating+p.fixed)+'</td><td>النتيجة: '+money(p.revenue-p.materials-p.operating-p.fixed)+'</td></tr>').join('')+'</tbody></table>':'');openPage('backup');setTimeout(()=>window.print(),150)};
+$('lessonBudgetCheck').onclick=()=>{const v=id=>Math.max(0,Number($(id).value)||0),income=v('lessonIncome'),needs=v('lessonNeeds'),wants=v('lessonWants'),saving=v('lessonSaving'),total=needs+wants+saving,diff=income-total;let msg=diff===0?'ممتاز، مجموع التوزيع يساوي دخلك تماماً.':diff>0?'لديك فائض غير موزع قدره '+money(diff)+'. يمكنك توجيهه إلى هدف أو ادخار.':'هناك عجز قدره '+money(Math.abs(diff))+'. راجع المصروفات أو أعد ترتيب الأولويات.';$('lessonBudgetResult').innerHTML='إجمالي التوزيع: <b>'+money(total)+'</b><br>المتبقي من الدخل: <b class="'+(diff>=0?'green':'red')+'">'+money(diff)+'</b><br>'+msg;};
 renderSalary();renderCompound();
 renderDashboard();renderBudget();renderTransactions();renderProjects();renderQuiz();
 </script>
