@@ -157,7 +157,7 @@ const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString(
 let data=window.AppStorage.load();
 function persist(){try{window.AppStorage.save(data)}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
 const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',calculators:'الحاسبات المالية',backup:'النسخ الاحتياطي والتقارير',about:'عن المنصة'};
-function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects()}
+function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects();if(key==='calculators'){renderSalary();renderCompound();renderRisk()}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
 $('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=()=>{$('sidebar').classList.remove('open');$('overlay').classList.remove('show')};
@@ -212,5 +212,10 @@ $('exportTransactionsCsv').onclick=()=>exportCsv('thaqafati-transactions.csv',[[
 $('printReport').onclick=()=>{$('printReportDate').textContent='تاريخ التقرير: '+new Date().toLocaleDateString('ar-JO');$('printReportContent').innerHTML='<h3>الملخص المالي</h3><table><tbody>'+reportRows().slice(1).map(x=>'<tr><th>'+esc(x[0])+'</th><td>'+esc(x[1])+'</td></tr>').join('')+'</tbody></table><h3>الحركات المالية</h3><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظات</th><th>المبلغ</th></tr></thead><tbody>'+data.transactions.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+(x.type==='income'?'دخل':'مصروف')+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.note||'—')+'</td><td>'+money(x.amount)+'</td></tr>').join('')+'</tbody></table>'+(data.projects.length?'<h3>المشاريع</h3><table><tbody>'+data.projects.map(p=>'<tr><td>'+esc(p.name)+'</td><td>الإيرادات: '+money(p.revenue)+'</td><td>التكاليف: '+money(p.materials+p.operating+p.fixed)+'</td><td>النتيجة: '+money(p.revenue-p.materials-p.operating-p.fixed)+'</td></tr>').join('')+'</tbody></table>':'');openPage('backup');setTimeout(()=>window.print(),150)};
 renderSalary();renderCompound();renderRisk();
 renderDashboard();renderBudget();renderTransactions();renderProjects();renderQuiz();
+</script>
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('تعذر تسجيل وضع العمل دون إنترنت:',err)));
+}
 </script>
 </body></html>
