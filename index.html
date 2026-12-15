@@ -1,104 +1,163 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b63">
-<title>ثقافتي المالية | منصة الثقافة المالية</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b46">
+<title>ثقافتي المالية | افهم مالك، خطّط لمستقبلك</title>
 <style>
-:root{--ink:#18324b;--muted:#667987;--green:#16856a;--mint:#e8f4ef;--gold:#d9a441;--paper:#f7f9fb;--line:#e1e8ee;--white:#fff;--shadow:0 12px 35px rgba(24,50,75,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 22px}
-header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:40px;height:40px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:21px}.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks button{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px}.navlinks button:hover,.navlinks button.active{background:var(--mint);color:var(--green)}
-.hero{padding:64px 0 42px;background:radial-gradient(circle at 12% 20%,#e1f1eb,transparent 30%),linear-gradient(135deg,#f8fafc,#edf4f8)}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{color:var(--green);font-weight:bold;font-size:13px;letter-spacing:.2px}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.25;margin:12px 0 18px;max-width:700px}.hero p{font-size:18px;color:#536b64;max-width:650px;margin:0 0 24px}.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{border:1px solid var(--green);border-radius:12px;padding:12px 18px;background:var(--green);color:white;font-weight:bold}.btn.secondary{background:white;color:var(--green)}.btn:hover{filter:brightness(.96)}
-.hero-card{background:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.mock-head{display:flex;justify-content:space-between;align-items:center}.mock-balance{font-size:31px;font-weight:800;margin:8px 0}.muted{color:var(--muted)}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.mini{background:var(--paper);border-radius:15px;padding:14px}.mini strong{display:block;font-size:19px}.section{padding:55px 0}.section h2{font-size:30px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 25px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px rgba(23,51,47,.035)}.card .ico{font-size:25px;width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:12px}.card h3{margin:4px 0 7px}.card p{color:var(--muted);margin:0;font-size:14px}
-.demo{background:#eef4f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;color:var(--muted)}.tab.active{background:var(--green);color:white;border-color:var(--green)}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #d8e3dc;border-radius:10px;background:#fff;color:var(--ink)}.result{margin-top:17px;background:var(--mint);border-radius:13px;padding:15px;font-weight:bold}.result span{font-size:24px;color:var(--green)}.hidden{display:none!important}
-.lesson-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.lesson{padding:16px;border:1px solid var(--line);border-radius:14px}.lesson small{color:var(--green);font-weight:bold}.quiz button{display:block;width:100%;text-align:right;margin:8px 0;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}.quiz button:hover{border-color:var(--green)}.notice{font-size:12px;color:var(--muted);margin-top:14px}
-footer{background:#173b63;color:#e7f0eb;padding:32px 0;margin-top:30px}.footergrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footergrid p{color:#bdd0c8;margin:5px 0}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}.nav{height:auto;min-height:70px;align-items:flex-start;padding-top:14px;padding-bottom:12px;flex-direction:column}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap}.hero{padding-top:42px}}
-@media(max-width:520px){.wrap{padding:0 15px}.cards,.lesson-list{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.section{padding:39px 0}.hero h1{font-size:34px}.hero p{font-size:16px}.hero-card{padding:18px}}
+:root{--navy:#102b46;--navy2:#183d5d;--green:#159879;--green2:#e6f5ef;--bg:#f3f6f9;--white:#fff;--ink:#1c3043;--muted:#718096;--line:#e6ebf0;--red:#d95d5d;--amber:#d79b35;--shadow:0 8px 28px #17324b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}
+.sidebar{width:258px;background:var(--navy);color:#d9e6ef;position:fixed;right:0;top:0;bottom:0;padding:22px 15px;z-index:30;display:flex;flex-direction:column;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 25px;border-bottom:1px solid #ffffff20}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-weight:900;font-size:23px}.brand b{display:block;color:#fff;font-size:17px}.brand small{color:#9eb2c2;font-size:11px}
+.nav-label{font-size:10px;color:#829caf;padding:22px 12px 8px;letter-spacing:1px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c1d0dc;text-align:right;padding:11px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px}.nav button span{font-size:17px;width:23px;text-align:center}.nav button:hover,.nav button.active{background:#ffffff17;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--green)}.side-foot{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 10px 0;font-size:11px;color:#9eb2c2}
+.main{margin-right:258px;width:calc(100% - 258px);min-height:100vh}.topbar{height:76px;background:#ffffffed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:15;backdrop-filter:blur(12px)}.top-right{display:flex;align-items:center;gap:12px}.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 11px}.top-title{font-weight:800;font-size:17px}.top-sub{font-size:11px;color:var(--muted)}.user-chip{display:flex;align-items:center;gap:9px;background:var(--bg);padding:7px 12px;border-radius:30px;font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:bold}
+.content{max-width:1400px;margin:auto;padding:27px 32px 55px}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.page-head h1{font-size:24px;margin:0 0 4px}.page-head p{margin:0;color:var(--muted);font-size:12px}.eyebrow{color:var(--green);font-size:11px;font-weight:bold}
+.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:10px 16px;font-size:12px;font-weight:bold}.btn:hover{filter:brightness(.96)}.btn.light{background:#e9f5f1;color:#11785f}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0f0;color:var(--red)}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:#eaf5f1}.stat-value{font-size:24px;font-weight:800;margin:10px 0 3px;letter-spacing:-.5px}.stat-foot{font-size:10px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.dashboard-grid{grid-template-columns:1.4fr 1fr;margin-bottom:18px}.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.card-title h3{font-size:14px;margin:0}.card-title small{font-size:10px;color:var(--muted)}
+.chart{height:190px;display:flex;align-items:end;gap:13px;padding:15px 5px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,#eef2f5 46px)}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;min-width:0}.bar-pair{height:calc(100% - 22px);width:100%;display:flex;align-items:end;justify-content:center;gap:4px}.bar{width:35%;max-width:22px;border-radius:5px 5px 0 0;background:#b9e4d5}.bar.exp{background:var(--green)}.bar-col small{font-size:9px;color:var(--muted)}
+.progress-row{margin:14px 0}.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px}.progress{height:8px;border-radius:20px;background:#edf1f4;overflow:hidden}.progress i{display:block;height:100%;border-radius:20px;background:var(--green)}
+.quick-grid{grid-template-columns:repeat(3,1fr)}.quick{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:12px;background:white;text-align:right}.quick .qico{width:39px;height:39px;border-radius:12px;background:#eaf5f1;display:grid;place-items:center;font-size:18px}.quick b{font-size:12px;display:block}.quick small{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:15px}.field{display:grid;gap:5px;min-width:0}.field label{font-size:11px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #dfe6ec;background:#fff;border-radius:9px;padding:10px 11px;font-size:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #15987918}.field textarea{min-height:80px;resize:vertical}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:580px;background:white}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}th{background:#f8fafb;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:#e8f5ef;color:#168366;font-size:10px}.tag.out{background:#fff0ef;color:var(--red)}
+.form-card{max-width:680px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form-grid .wide{grid-column:1/-1}.empty{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card h3{margin:0;font-size:14px}.project-card p{font-size:11px;color:var(--muted)}.project-metrics{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:11px}
+.lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson-card{position:relative;overflow:hidden}.lesson-no{font-size:10px;color:var(--green);font-weight:bold}.lesson-card h3{font-size:14px;margin:9px 0}.lesson-card p{font-size:11px;color:var(--muted);min-height:50px}.lesson-card .btn{margin-top:10px}.quiz-box{max-width:700px}.answer{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fff;padding:12px;border-radius:10px;margin:8px 0;font-size:12px}.answer:hover{border-color:var(--green)}.answer.correct{background:#e8f5ef;border-color:var(--green)}.answer.wrong{background:#fff0ef;border-color:var(--red)}
+.notice{padding:12px 14px;background:#fff9e9;border:1px solid #f4e6bd;border-radius:10px;color:#8b6823;font-size:11px;margin-top:15px}
+.overlay{display:none;position:fixed;inset:0;background:#07182780;z-index:25}.overlay.show{display:block}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.project-grid,.lesson-grid{grid-template-columns:repeat(2,1fr)}.content{padding:22px}}
+@media(max-width:760px){.sidebar{transform:translateX(105%);width:275px}.sidebar.open{transform:translateX(0)}.main{margin-right:0;width:100%}.menu-btn{display:inline-block}.topbar{height:65px;padding:0 15px}.content{padding:19px 14px 40px}.top-title{font-size:14px}.top-sub{font-size:9px}.user-chip{padding:5px 8px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:21px}}
+@media(max-width:480px){.stats{gap:9px}.card{padding:13px}.stat-value{font-size:20px}.stat-top{font-size:10px}.stat-icon{width:30px;height:30px}.quick-grid,.project-grid,.lesson-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.toolbar .field{width:100%}.chart{gap:6px}.user-chip .user-name{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
- <div class="brand"><div class="logo" aria-label="شعار ثقافتي المالية">ث</div><span>ثقافتي المالية</span></div>
- <nav class="navlinks">
-  <button class="active" data-go="home">الرئيسية</button><button data-go="about">عن المنصة</button><button data-go="tools">الأدوات التفاعلية</button><button data-go="academy">الأكاديمية</button><button data-go="partnership">التعاون المؤسسي</button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">ث</div><div><b>ثقافتي المالية</b><small>افهم مالك، خطّط لمستقبلك</small></div></div>
+ <div class="nav-label">القائمة الرئيسية</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span>▦</span>لوحة التحكم</button>
+  <button data-page="transactions"><span>↕</span>الدخل والمصروفات</button>
+  <button data-page="budget"><span>▤</span>الموازنات المالية</button>
+  <button data-page="projects"><span>▣</span>إدارة المشاريع</button>
+  <button data-page="academy"><span>▧</span>أكاديمية الثقافة المالية</button>
+  <button data-page="quiz"><span>✓</span>الاختبارات</button>
  </nav>
-</div></header>
-<main id="home">
-<section class="hero"><div class="wrap hero-grid">
- <div><div class="eyebrow">منصة مجانية للتعلم والإدارة المالية</div>
- <h1>افهم مالك، خطّط لمستقبلك.</h1>
- <p>منصة عربية تجمع أساسيات الثقافة المالية مع أدوات عملية تساعد الأفراد والأسر وأصحاب المشاريع الصغيرة على تنظيم مواردهم واتخاذ قرارات مالية أوضح.</p>
- <div class="actions"><button class="btn" data-scroll="tools">جرّب الأدوات التفاعلية</button><button class="btn secondary" data-scroll="about">اكتشف المنصة</button></div>
+ <div class="nav-label">معلومات</div>
+ <nav class="nav"><button data-page="about"><span>ⓘ</span>عن المنصة</button></nav>
+ <div class="side-foot">منصة تعليمية مجانية<br>إعداد وتطوير وإشراف: أحمد محمد الأحمد</div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar"><div class="top-right"><button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button><div><div class="top-title" id="topTitle">لوحة التحكم</div><div class="top-sub">مساحتك لتنظيم قراراتك المالية</div></div></div><div class="user-chip"><div class="avatar">أ</div><span class="user-name">مساحة تجريبية شخصية</span></div></header>
+<div class="content">
+<section class="page active" id="page-dashboard">
+ <div class="page-head"><div><div class="eyebrow">نظرة عامة</div><h1>أهلاً بك في ثقافتي المالية</h1><p>تابع وضعك المالي واتخذ قرارات أكثر وعياً.</p></div><button class="btn" data-open="transactions">＋ إضافة حركة مالية</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">إجمالي الدخل <span class="stat-icon">↗</span></div><div class="stat-value" id="statIncome">0.00 د.أ</div><div class="stat-foot">مجموع الحركات المسجلة</div></div>
+  <div class="card"><div class="stat-top">إجمالي المصروفات <span class="stat-icon" style="background:#fff0ef">↘</span></div><div class="stat-value" id="statExpense">0.00 د.أ</div><div class="stat-foot">مجموع المصروفات المسجلة</div></div>
+  <div class="card"><div class="stat-top">الرصيد الصافي <span class="stat-icon">◈</span></div><div class="stat-value" id="statBalance">0.00 د.أ</div><div class="stat-foot">الدخل ناقص المصروفات</div></div>
+  <div class="card"><div class="stat-top">المشاريع المسجلة <span class="stat-icon" style="background:#fff6e7">▣</span></div><div class="stat-value" id="statProjects">0</div><div class="stat-foot">مشاريعك قيد المتابعة</div></div>
  </div>
- <div class="hero-card"><div class="mock-head"><strong>ملخص مالي تجريبي</strong><span class="eyebrow">بيانات افتراضية</span></div><div class="muted">الرصيد المتاح</div><div class="mock-balance">1,250 د.أ</div><div class="mini-grid"><div class="mini"><span class="muted">الدخل الشهري</span><strong>1,800 د.أ</strong></div><div class="mini"><span class="muted">المصروفات</span><strong>550 د.أ</strong></div><div class="mini"><span class="muted">نسبة الادخار</span><strong>20%</strong></div><div class="mini"><span class="muted">حالة الموازنة</span><strong style="color:#176b57">فائض</strong></div></div><div class="notice">هذه أرقام توضيحية لعرض طريقة عمل المنصة وليست بيانات مستخدم حقيقي.</div></div>
-</div></section>
-<section class="section" id="about"><div class="wrap"><div class="eyebrow">عن المشروع</div><h2>التعلم المالي يتحول إلى ممارسة يومية</h2><p class="lead">تساعد المنصة المستخدم على فهم المفاهيم المالية ثم تطبيقها على موازنته أو مشروعه، من خلال أدوات مبسطة ومحتوى تعليمي باللغة العربية.</p>
-<div class="cards">
- <article class="card"><div class="ico">👨‍👩‍👧</div><h3>للأفراد والأسر</h3><p>تنظيم مصادر الدخل والمصروفات والالتزامات، وإعداد موازنة وتحديد أهداف للادخار.</p></article>
- <article class="card"><div class="ico">🧾</div><h3>لأصحاب المشاريع</h3><p>متابعة الإيرادات والتكاليف والتدفقات النقدية وفهم الأرباح والخسائر.</p></article>
- <article class="card"><div class="ico">📚</div><h3>للمتعلمين</h3><p>دروس وتمارين واختبارات تساعد على ترسيخ مفاهيم الثقافة المالية.</p></article>
-</div></div></section>
-<section class="section demo" id="tools"><div class="wrap"><div class="eyebrow">جرّب بنفسك</div><h2>أدوات مالية تفاعلية</h2><p class="lead">أدخل أرقاماً افتراضية وشاهد النتيجة مباشرة. لا تُحفظ البيانات في هذا النموذج التجريبي.</p>
-<div class="tabs"><button class="tab active" data-tab="budget">الموازنة</button><button class="tab" data-tab="profit">الأرباح</button><button class="tab" data-tab="break">نقطة التعادل</button><button class="tab" data-tab="cash">التدفق النقدي</button></div>
-<div class="panel" id="budget"><h3>حاسبة الموازنة الشخصية</h3><div class="formgrid">
- <div class="field"><label>الدخل الشهري (دينار)</label><input id="income" type="number" value="800" min="0"></div>
- <div class="field"><label>المصروفات الأساسية</label><input id="needs" type="number" value="400" min="0"></div>
- <div class="field"><label>المصروفات الأخرى</label><input id="wants" type="number" value="180" min="0"></div>
- </div><div class="result" id="budgetResult"></div></div>
-<div class="panel hidden" id="profit"><h3>حاسبة أرباح المشروع</h3><div class="formgrid">
- <div class="field"><label>إجمالي الإيرادات</label><input id="revenue" type="number" value="1200" min="0"></div>
- <div class="field"><label>تكاليف المواد والإنتاج</label><input id="materials" type="number" value="420" min="0"></div>
- <div class="field"><label>المصاريف التشغيلية</label><input id="operating" type="number" value="280" min="0"></div>
- </div><div class="result" id="profitResult"></div></div>
-<div class="panel hidden" id="break"><h3>حاسبة نقطة التعادل المبسطة</h3><div class="formgrid">
- <div class="field"><label>التكاليف الثابتة</label><input id="fixed" type="number" value="300" min="0"></div>
- <div class="field"><label>سعر بيع الوحدة</label><input id="price" type="number" value="10" min="0"></div>
- <div class="field"><label>التكلفة المتغيرة للوحدة</label><input id="variable" type="number" value="4" min="0"></div>
- </div><div class="result" id="breakResult"></div></div>
-<div class="panel hidden" id="cash"><h3>حاسبة التدفق النقدي</h3><div class="formgrid">
- <div class="field"><label>الرصيد الافتتاحي</label><input id="opening" type="number" value="150" min="0"></div>
- <div class="field"><label>المبالغ الداخلة</label><input id="inflow" type="number" value="500" min="0"></div>
- <div class="field"><label>المبالغ الخارجة</label><input id="outflow" type="number" value="360" min="0"></div>
- </div><div class="result" id="cashResult"></div></div>
-<div class="notice">الحاسبات تعليمية ومبسطة، ولا تمثل نظاماً محاسبياً أو استشارة مالية. يجب التحقق من النتائج وفق طبيعة النشاط.</div>
-</div></section>
-<section class="section" id="academy"><div class="wrap"><div class="eyebrow">تعلم وطبّق</div><h2>أكاديمية الثقافة المالية</h2><p class="lead">محاور تعليمية مستندة إلى موضوعات دليل الثقافة المالية، مع أنشطة تطبيقية مقترحة.</p>
-<div class="lesson-list">
- <div class="lesson"><small>المحور 01</small><h3>الثقافة المالية وأهميتها</h3><p class="muted">مصادر الدخل، النفقات، الالتزامات، والتمييز بين الاحتياجات والرغبات.</p></div>
- <div class="lesson"><small>المحور 02</small><h3>الموازنة والتخطيط المالي</h3><p class="muted">إعداد الموازنة، تحديد الأهداف المالية، الادخار وصندوق الطوارئ.</p></div>
- <div class="lesson"><small>المحور 03</small><h3>التدفقات والأداء المالي</h3><p class="muted">تسجيل الحركات المالية وتحليل الإيرادات والتكاليف والأرباح والخسائر.</p></div>
- <div class="lesson"><small>المحور 04</small><h3>المخاطر والخدمات الرقمية</h3><p class="muted">التخطيط للطوارئ والاستخدام الآمن للخدمات المالية الرقمية.</p></div>
- <div class="lesson"><small>المحور 05</small><h3>العروض التقديمية للأعمال</h3><p class="muted">المشكلة والحل والسوق المستهدف والميزة التنافسية ومهارات العرض.</p></div>
- <div class="lesson quiz"><small>اختبر معلوماتك</small><h3>سؤال تجريبي</h3><p>إذا كان الدخل 700 دينار والمصروفات 550 دينار، فما النتيجة؟</p><button onclick="quiz(true)">فائض قدره 150 دينار</button><button onclick="quiz(false)">عجز قدره 150 دينار</button><div id="quizResult" class="notice" aria-live="polite"></div></div>
-</div></div></section>
-<section class="section" id="partnership"><div class="wrap"><div class="eyebrow">التعاون والتطوير</div><h2>من نموذج ويب إلى منصة متكاملة</h2><p class="lead">هذا النموذج الأولي مخصص لعرض الفكرة وتجربة بعض وظائفها، وفتح نقاش حول فرص التطوير والتعاون المؤسسي.</p>
-<div class="cards">
- <article class="card"><div class="ico">🤝</div><h3>المسار الأول: دعم التوسع</h3><p>دراسة دعم تطوير الموقع إلى منصة أكثر تكاملاً، ثم إعداد تطبيقات للهواتف، مع استمرار صاحب المبادرة في قيادة المشروع وفق اتفاق واضح.</p></article>
- <article class="card"><div class="ico">📦</div><h3>المسار الثاني: تسليم المشروع</h3><p>إمكانية تسليم ملفات الموقع والشيفرة المصدرية والتوثيق الفني ودليل التشغيل، وفق اتفاق يحدد الملكية الفكرية وحقوق الاستخدام.</p></article>
- <article class="card"><div class="ico">🌱</div><h3>الأثر المتوقع</h3><p>تسهيل الوصول إلى المعرفة المالية وأدوات التخطيط والإدارة، ودعم الأفراد وأصحاب المشاريع في بناء عادات مالية أفضل.</p></article>
+ <div class="grid dashboard-grid">
+  <div class="card"><div class="card-title"><h3>ملخص الدخل والمصروفات</h3><small>آخر 6 أشهر • دينار أردني</small></div><div class="chart" id="overviewChart"></div><div class="notice">يظهر الرسم بناءً على الحركات التي تضيفها. ابدأ بإدخال بياناتك من قسم الدخل والمصروفات.</div></div>
+  <div class="card"><div class="card-title"><h3>توزيع المصروفات</h3><small>حسب التصنيف</small></div><div id="expenseBreakdown"><div class="empty">لا توجد مصروفات مسجلة بعد.</div></div></div>
+ </div>
+ <div class="card"><div class="card-title"><h3>ابدأ من هنا</h3><small>اختصارات سريعة</small></div><div class="grid quick-grid">
+  <button class="quick" data-open="transactions"><span class="qico">＋</span><span><b>سجل دخلاً أو مصروفاً</b><small>أضف حركة مالية جديدة</small></span></button>
+  <button class="quick" data-open="budget"><span class="qico">▤</span><span><b>خطط لموازنتك</b><small>حدد دخلك ووزع نفقاتك</small></span></button>
+  <button class="quick" data-open="projects"><span class="qico">▣</span><span><b>تابع مشروعك</b><small>احسب الإيرادات والتكاليف</small></span></button>
+ </div></div>
+</section>
+<section class="page" id="page-transactions">
+ <div class="page-head"><div><div class="eyebrow">إدارة الأموال</div><h1>الدخل والمصروفات</h1><p>سجل حركاتك المالية وراجع تفاصيلها في مكان واحد.</p></div><button class="btn" id="showTransactionForm">＋ إضافة حركة</button></div>
+ <div class="card form-card" id="transactionForm" hidden><div class="card-title"><h3>حركة مالية جديدة</h3><button class="btn outline" id="hideTransactionForm">إغلاق</button></div>
+  <form id="txForm" class="form-grid">
+   <div class="field"><label>نوع الحركة</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div>
+   <div class="field"><label>المبلغ (د.أ)</label><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="مثال: 150"></div>
+   <div class="field"><label>التصنيف</label><select id="txCategory"><option>راتب</option><option>عمل حر</option><option>مبيعات</option><option>سكن</option><option>طعام</option><option>مواصلات</option><option>تعليم</option><option>صحة</option><option>فواتير</option><option>أخرى</option></select></div>
+   <div class="field"><label>التاريخ</label><input id="txDate" type="date" required></div>
+   <div class="field wide"><label>ملاحظات (اختياري)</label><input id="txNote" placeholder="تفاصيل مختصرة عن الحركة"></div>
+   <div class="wide"><button class="btn" type="submit">حفظ الحركة</button></div>
+  </form>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="toolbar"><div class="field"><label>تصفية حسب النوع</label><select id="filterType"><option value="all">الكل</option><option value="income">الدخل</option><option value="expense">المصروفات</option></select></div><div class="field"><label>بحث بالتصنيف أو الملاحظة</label><input id="txSearch" placeholder="ابحث هنا..."></div></div>
+ <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظات</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="txTable"></tbody></table></div><div id="txEmpty" class="empty">لا توجد حركات مالية بعد. أضف أول حركة لتبدأ المتابعة.</div></div>
+</section>
+<section class="page" id="page-budget">
+ <div class="page-head"><div><div class="eyebrow">التخطيط المالي</div><h1>الموازنات المالية</h1><p>خطط لدخلك الشهري وراقب توزيع احتياجاتك ورغباتك وادخارك.</p></div></div>
+ <div class="grid dashboard-grid">
+  <div class="card"><div class="card-title"><h3>إنشاء موازنة شهرية</h3></div><form id="budgetForm" class="form-grid">
+   <div class="field wide"><label>الدخل الشهري المتوقع (د.أ)</label><input id="bIncome" type="number" min="0" step=".01" required placeholder="مثال: 800"></div>
+   <div class="field"><label>الاحتياجات الأساسية</label><input id="bNeeds" type="number" min="0" step=".01" value="0"></div>
+   <div class="field"><label>الرغبات والمصروفات الأخرى</label><input id="bWants" type="number" min="0" step=".01" value="0"></div>
+   <div class="field wide"><label>الادخار والأهداف</label><input id="bSave" type="number" min="0" step=".01" value="0"></div>
+   <div class="wide"><button class="btn" type="submit">حفظ الموازنة</button></div>
+  </form></div>
+  <div class="card"><div class="card-title"><h3>ملخص الموازنة</h3><small>آخر موازنة محفوظة</small></div><div id="budgetSummary" class="empty">لم تُنشئ موازنة بعد.</div></div>
+ </div>
+ <div class="notice">قاعدة 50-30-20 هي قاعدة إرشادية للتخطيط وليست قاعدة إلزامية. عدّل النسب بما يناسب ظروفك وأولوياتك.</div>
+</section>
+<section class="page" id="page-projects">
+ <div class="page-head"><div><div class="eyebrow">إدارة الأعمال</div><h1>إدارة المشاريع والأرباح</h1><p>أدخل بيانات مشروعك لتقدير الإيرادات والتكاليف وصافي الربح.</p></div><button class="btn" id="showProjectForm">＋ إضافة مشروع</button></div>
+ <div class="card form-card" id="projectForm" hidden><div class="card-title"><h3>بيانات المشروع</h3><button class="btn outline" id="hideProjectForm">إغلاق</button></div>
+  <form id="projForm" class="form-grid">
+   <div class="field wide"><label>اسم المشروع</label><input id="pName" required placeholder="اسم المشروع أو النشاط"></div>
+   <div class="field"><label>الإيرادات (د.أ)</label><input id="pRevenue" type="number" min="0" step=".01" required></div>
+   <div class="field"><label>تكاليف المواد والإنتاج</label><input id="pMaterials" type="number" min="0" step=".01" value="0"></div>
+   <div class="field"><label>المصاريف التشغيلية</label><input id="pOperating" type="number" min="0" step=".01" value="0"></div>
+   <div class="field"><label>التكاليف الثابتة</label><input id="pFixed" type="number" min="0" step=".01" value="0"></div>
+   <div class="wide"><button class="btn" type="submit">حفظ المشروع</button></div>
+  </form>
+ </div>
+ <div class="grid project-grid" id="projectList" style="margin-top:16px"></div><div id="projectEmpty" class="empty card">لا توجد مشاريع مسجلة. أضف مشروعك الأول لبدء حساب الأرباح.</div>
+</section>
+<section class="page" id="page-academy">
+ <div class="page-head"><div><div class="eyebrow">تعلم وطبّق</div><h1>أكاديمية الثقافة المالية</h1><p>تعرف على المفاهيم المالية الأساسية خطوة بخطوة.</p></div></div>
+ <div class="grid lesson-grid" id="lessonList"></div>
+ <div class="notice">المحتوى التعليمي في هذه النسخة تمهيدي، ويمكن توسيعه بدروس وأنشطة تفصيلية ضمن مراحل تطوير المنصة.</div>
+</section>
+<section class="page" id="page-quiz">
+ <div class="page-head"><div><div class="eyebrow">قيّم معرفتك</div><h1>اختبر معلوماتك المالية</h1><p>أسئلة قصيرة تساعدك على مراجعة المفاهيم الأساسية.</p></div></div>
+ <div class="card quiz-box"><div class="card-title"><h3 id="quizCounter">السؤال 1 من 5</h3><small id="quizScore"></small></div><h3 id="quizQuestion"></h3><div id="quizAnswers"></div><div id="quizFeedback" class="notice" hidden></div><button class="btn" id="nextQuestion" hidden>السؤال التالي</button></div>
+</section>
+<section class="page" id="page-about">
+ <div class="page-head"><div><div class="eyebrow">عن المنصة</div><h1>ثقافتي المالية</h1><p>افهم مالك، خطّط لمستقبلك.</p></div></div>
+ <div class="card"><h3>منصة عربية مجانية للتعلم والإدارة المالية</h3><p style="color:var(--muted);font-size:13px">تهدف ثقافتي المالية إلى تبسيط المفاهيم المالية وتوفير أدوات عملية تساعد الأفراد والأسر وأصحاب المشاريع الصغيرة على تنظيم مواردهم وفهم قراراتهم المالية.</p><p style="font-size:12px"><b>إعداد وتطوير وإشراف:</b> أحمد محمد الأحمد</p><div class="notice">هذه نسخة أولية للعرض والتجربة. البيانات التي تدخلها تُحفظ محلياً في المتصفح على هذا الجهاز فقط، ولا يوجد حالياً حساب مستخدم أو مزامنة بين الأجهزة أو قاعدة بيانات مركزية. المشروع مقترح مستقل ولا يعني وجود شراكة أو اعتماد من أي مؤسسة.</div></div>
+</section>
 </div>
-<div class="panel" style="margin-top:18px"><h3>مراحل التطوير المقترحة</h3><p>1. بناء النموذج الأولي واختباره &nbsp; ← &nbsp; 2. تحسين المحتوى والأدوات &nbsp; ← &nbsp; 3. تطوير الحسابات وحفظ البيانات &nbsp; ← &nbsp; 4. التوسع إلى تطبيقات الهواتف.</p><p class="notice">المشروع مقترح مستقل قيد العرض والتقييم، ولا يعني هذا الموقع وجود شراكة أو اعتماد من أي مؤسسة.</p></div>
-</div></section>
-</main>
-<footer><div class="wrap footergrid"><div><strong>ثقافتي المالية</strong><p>منصة عربية مجانية للتعلم والإدارة المالية.</p><p>إعداد وتطوير وإشراف: أحمد محمد الأحمد</p></div><div><strong>نسخة العرض الأولية</strong><p>بيانات تجريبية • لا يتم حفظ المدخلات</p></div></div></footer>
+<footer style="padding:0 32px 25px;text-align:center;color:#8795a3;font-size:10px">ثقافتي المالية © 2026 — منصة مجانية للتعلم والإدارة المالية</footer>
+</main></div>
 <script>
-const tabs=document.querySelectorAll('[data-tab]');
-tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel[id]').forEach(p=>p.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
-function num(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
-function calc(){
- let bal=num('income')-num('needs')-num('wants');document.getElementById('budgetResult').innerHTML=`${bal>=0?'الفائض الشهري':'العجز الشهري'}: <span>${Math.abs(bal).toFixed(2)} د.أ</span>`;
- let prof=num('revenue')-num('materials')-num('operating');document.getElementById('profitResult').innerHTML=`${prof>=0?'صافي الربح':'صافي الخسارة'}: <span>${Math.abs(prof).toFixed(2)} د.أ</span>`;
- let margin=num('price')-num('variable');let br=document.getElementById('breakResult');br.innerHTML=margin<=0?'سعر البيع يجب أن يكون أكبر من التكلفة المتغيرة للوحدة.':`نقطة التعادل: <span>${Math.ceil(num('fixed')/margin)} وحدة</span>`;
- let cash=num('opening')+num('inflow')-num('outflow');document.getElementById('cashResult').innerHTML=`الرصيد النقدي الختامي: <span>${cash.toFixed(2)} د.أ</span>`;
-}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})));
-document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'})));
-function quiz(ok){document.getElementById('quizResult').textContent=ok?'إجابة صحيحة! الفرق بين الدخل والمصروفات هو فائض قدره 150 دينار.':'حاول مرة أخرى: اطرح المصروفات من الدخل.'}
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-JO',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.أ';
+let data={transactions:[],budgets:[],projects:[]};
+try{const saved=JSON.parse(localStorage.getItem('thaqafatiFinancialData')||'null');if(saved)data={...data,...saved}}catch(e){}
+function persist(){try{localStorage.setItem('thaqafatiFinancialData',JSON.stringify(data))}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
+const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',about:'عن المنصة'};
+function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
+$('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=()=>{$('sidebar').classList.remove('open');$('overlay').classList.remove('show')};
+function totals(){let inc=data.transactions.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),exp=data.transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);return{inc,exp,bal:inc-exp}}
+function renderDashboard(){const t=totals();$('statIncome').textContent=money(t.inc);$('statExpense').textContent=money(t.exp);$('statBalance').textContent=money(t.bal);$('statBalance').className='stat-value '+(t.bal<0?'red':'green');$('statProjects').textContent=data.projects.length;let months=[];const now=new Date();for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1);let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let inc=data.transactions.filter(x=>x.type==='income'&&x.date.startsWith(key)).reduce((s,x)=>s+x.amount,0);let exp=data.transactions.filter(x=>x.type==='expense'&&x.date.startsWith(key)).reduce((s,x)=>s+x.amount,0);months.push({label:d.toLocaleDateString('ar-JO',{month:'short'}),inc,exp})}let max=Math.max(1,...months.flatMap(x=>[x.inc,x.exp]));$('overviewChart').innerHTML=months.map(m=>'<div class="bar-col"><div class="bar-pair"><i class="bar" style="height:'+Math.max(2,m.inc/max*100)+'%"></i><i class="bar exp" style="height:'+Math.max(2,m.exp/max*100)+'%"></i></div><small>'+m.label+'</small></div>').join('');let groups={};data.transactions.filter(x=>x.type==='expense').forEach(x=>groups[x.category]=(groups[x.category]||0)+x.amount);let entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('expenseBreakdown').innerHTML=entries.length?entries.map(([k,v])=>'<div class="progress-row"><div class="progress-label"><span>'+esc(k)+'</span><b>'+money(v)+'</b></div><div class="progress"><i style="width:'+Math.max(2,v/Math.max(1,t.exp)*100)+'%"></i></div></div>').join(''):'<div class="empty">لا توجد مصروفات مسجلة بعد.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('txDate').value=new Date().toISOString().slice(0,10);
+$('showTransactionForm').onclick=()=>$('transactionForm').hidden=false;$('hideTransactionForm').onclick=()=>$('transactionForm').hidden=true;
+$('txForm').onsubmit=e=>{e.preventDefault();data.transactions.unshift({id:Date.now(),type:$('txType').value,amount:Number($('txAmount').value),category:$('txCategory').value,date:$('txDate').value,note:$('txNote').value});persist();e.target.reset();$('txDate').value=new Date().toISOString().slice(0,10);$('transactionForm').hidden=true;renderTransactions();renderDashboard()};
+function renderTransactions(){let q=$('txSearch').value.toLowerCase(),f=$('filterType').value;let rows=data.transactions.filter(x=>(f==='all'||x.type===f)&&(x.category+' '+x.note).toLowerCase().includes(q));$('txTable').innerHTML=rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td><span class="tag '+(x.type==='expense'?'out':'')+'">'+(x.type==='income'?'دخل':'مصروف')+'</span></td><td>'+esc(x.category)+'</td><td>'+esc(x.note||'—')+'</td><td class="'+(x.type==='income'?'green':'red')+'">'+(x.type==='income'?'+':'−')+money(x.amount)+'</td><td><button class="btn danger" data-delete-tx="'+x.id+'">حذف</button></td></tr>').join('');$('txEmpty').style.display=rows.length?'none':'block';document.querySelectorAll('[data-delete-tx]').forEach(b=>b.onclick=()=>{if(confirm('هل تريد حذف هذه الحركة؟')){data.transactions=data.transactions.filter(x=>x.id!==Number(b.dataset.deleteTx));persist();renderTransactions();renderDashboard()}})}
+$('filterType').onchange=renderTransactions;$('txSearch').oninput=renderTransactions;
+$('budgetForm').onsubmit=e=>{e.preventDefault();let b={id:Date.now(),income:Number($('bIncome').value),needs:Number($('bNeeds').value),wants:Number($('bWants').value),save:Number($('bSave').value),date:new Date().toISOString()};data.budgets.unshift(b);persist();renderBudget()};
+function renderBudget(){let b=data.budgets[0];if(!b){$('budgetSummary').innerHTML='لم تُنشئ موازنة بعد.';return}let used=b.needs+b.wants+b.save,remain=b.income-used;$('budgetSummary').innerHTML='<div class="progress-row"><div class="progress-label"><span>الدخل الشهري</span><b>'+money(b.income)+'</b></div></div>'+[['الاحتياجات الأساسية',b.needs],['الرغبات والمصروفات الأخرى',b.wants],['الادخار والأهداف',b.save]].map(([n,v])=>'<div class="progress-row"><div class="progress-label"><span>'+n+'</span><b>'+money(v)+'</b></div><div class="progress"><i style="width:'+Math.min(100,b.income?100*v/b.income:0)+'%"></i></div></div>').join('')+'<div class="result" style="padding:12px;background:'+(remain>=0?'#e8f5ef':'#fff0ef')+';border-radius:10px;margin-top:15px;font-size:12px">المتبقي: <b class="'+(remain>=0?'green':'red')+'">'+money(remain)+'</b></div>'}
+$('showProjectForm').onclick=()=>$('projectForm').hidden=false;$('hideProjectForm').onclick=()=>$('projectForm').hidden=true;
+$('projForm').onsubmit=e=>{e.preventDefault();let p={id:Date.now(),name:$('pName').value,revenue:Number($('pRevenue').value),materials:Number($('pMaterials').value),operating:Number($('pOperating').value),fixed:Number($('pFixed').value)};data.projects.unshift(p);persist();e.target.reset();$('projectForm').hidden=true;renderProjects();renderDashboard()};
+function renderProjects(){$('projectList').innerHTML=data.projects.map(p=>{let cost=p.materials+p.operating+p.fixed,profit=p.revenue-cost;return '<article class="card project-card"><div class="card-title"><span class="stat-icon">▣</span><button class="btn danger" data-delete-project="'+p.id+'">حذف</button></div><h3>'+esc(p.name)+'</h3><p>ملخص الأداء المالي للمشروع</p><div class="project-metrics"><span>الإيرادات</span><b>'+money(p.revenue)+'</b></div><div class="project-metrics"><span>إجمالي التكاليف</span><b>'+money(cost)+'</b></div><div class="project-metrics"><span>صافي '+(profit>=0?'الربح':'الخسارة')+'</span><b class="'+(profit>=0?'green':'red')+'">'+money(Math.abs(profit))+'</b></div><div class="project-metrics"><span>نقطة التعادل التقريبية</span><b>'+(p.revenue>0?Math.ceil(p.fixed/(p.revenue?Math.max(.01,(p.revenue-p.materials-p.operating)/Math.max(1,p.revenue)):1))+' وحدة':'—')+'</b></div></article>'}).join('');$('projectEmpty').style.display=data.projects.length?'none':'block';document.querySelectorAll('[data-delete-project]').forEach(b=>b.onclick=()=>{if(confirm('هل تريد حذف المشروع؟')){data.projects=data.projects.filter(x=>x.id!==Number(b.dataset.deleteProject));persist();renderProjects();renderDashboard()}})}
+const lessons=[['01','أساسيات الثقافة المالية','تعرف على مصادر الدخل والنفقات والالتزامات والفرق بين الاحتياجات والرغبات.','الثقافة المالية هي مجموعة المعارف والمهارات التي تساعد الفرد على فهم موارده المالية واتخاذ قرارات واعية. ابدأ بحصر مصادر دخلك، ثم صنّف نفقاتك إلى احتياجات أساسية ورغبات.'],['02','إعداد الموازنة الشخصية','تعلم كيف توزع دخلك وتتابع مصروفاتك وتحدد أولوياتك.','الموازنة خطة لتنظيم الدخل والنفقات خلال فترة محددة. اكتب دخلك المتوقع، ثم سجل النفقات الأساسية والمتغيرة، وحدد مبلغاً للادخار إن أمكن.'],['03','الادخار والأهداف المالية','ضع أهدافاً واضحة وابنِ عادة ادخار تناسب ظروفك.','الهدف المالي الجيد واضح وقابل للقياس وله مدة زمنية. قسّم الهدف الكبير إلى مبالغ صغيرة دورية، وحاول بناء صندوق للطوارئ تدريجياً.'],['04','التدفقات النقدية','افهم الأموال الداخلة والخارجة وأثرها على السيولة.','التدفق النقدي هو حركة الأموال الداخلة والخارجة. قد يكون النشاط مربحاً لكنه يواجه نقصاً في السيولة إذا تأخرت التحصيلات عن مواعيد الدفع.'],['05','إدارة المشاريع والأرباح','ميّز بين الإيرادات والتكاليف والمصروفات وصافي الربح.','صافي الربح المبسط يساوي الإيرادات ناقص التكاليف والمصروفات. راقب التكاليف الثابتة والمتغيرة، ولا تخلط بين إيرادات المشروع والأموال الشخصية.'],['06','المخاطر والأمان المالي الرقمي','تعرف على الطوارئ وطرق حماية معاملاتك الرقمية.','خطط للمصروفات الطارئة، ولا تشارك كلمات المرور أو رموز التحقق. تحقق من الجهة والرابط قبل إدخال بياناتك المالية.']];
+$('lessonList').innerHTML=lessons.map(l=>'<article class="card lesson-card"><span class="lesson-no">المحور '+l[0]+'</span><h3>'+l[1]+'</h3><p>'+l[2]+'</p><button class="btn light" data-lesson="'+l[0]+'">ابدأ الدرس ←</button></article>').join('');
+document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>{let l=lessons.find(x=>x[0]===b.dataset.lesson);alert(l[1]+'\n\n'+l[3])});
+const questions=[['ما المقصود بالموازنة الشخصية؟',['خطة لتنظيم الدخل والنفقات','قرض بنكي','قائمة بالمشتريات فقط'],0,'الموازنة تساعد على تنظيم الدخل وتوزيع النفقات خلال فترة محددة.'],['إذا كان الدخل 700 دينار والمصروفات 550 دينار، فما النتيجة؟',['عجز 150 دينار','فائض 150 دينار','لا يوجد فرق'],1,'الفائض يساوي الدخل ناقص المصروفات: 700 − 550 = 150.'],['ما المقصود بالتدفق النقدي؟',['قيمة الأصول فقط','حركة الأموال الداخلة والخارجة','إجمالي المبيعات فقط'],1,'التدفق النقدي يتابع الأموال الداخلة والخارجة خلال فترة زمنية.'],['كيف نحسب صافي الربح المبسط؟',['الإيرادات ناقص التكاليف والمصروفات','التكاليف ناقص الإيرادات','الدخل الشخصي زائد المبيعات'],0,'نطرح التكاليف والمصروفات من الإيرادات للوصول إلى صافي الربح المبسط.'],['أي مما يلي يساعد على الأمان المالي الرقمي؟',['مشاركة رمز التحقق','استخدام كلمة مرور واحدة للجميع','عدم مشاركة كلمات المرور ورموز التحقق'],2,'لا تشارك كلمات المرور أو رموز التحقق مع أي شخص.']];
+let qi=0,score=0,answered=false;
+function renderQuiz(){let q=questions[qi];$('quizCounter').textContent='السؤال '+(qi+1)+' من '+questions.length;$('quizScore').textContent='الإجابات الصحيحة: '+score;$('quizQuestion').textContent=q[0];$('quizAnswers').innerHTML=q[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+a+'</button>').join('');$('quizFeedback').hidden=true;$('nextQuestion').hidden=true;answered=false;document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let correct=Number(b.dataset.answer)===q[2];if(correct)score++;document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q[2])x.classList.add('correct')});if(!correct)b.classList.add('wrong');$('quizFeedback').textContent=(correct?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q[3];$('quizFeedback').hidden=false;$('quizScore').textContent='الإجابات الصحيحة: '+score;$('nextQuestion').hidden=false;$('nextQuestion').textContent=qi===questions.length-1?'عرض النتيجة':'السؤال التالي'})}
+$('nextQuestion').onclick=()=>{if(qi===questions.length-1){$('quizQuestion').textContent='أكملت الاختبار! نتيجتك '+score+' من '+questions.length;$('quizAnswers').innerHTML='';$('quizFeedback').textContent=score>=4?'أحسنت! لديك فهم جيد للمفاهيم الأساسية.':'واصل التعلم والمحاولة، فالممارسة تعزز فهمك.';$('nextQuestion').textContent='إعادة الاختبار';$('nextQuestion').hidden=false;$('nextQuestion').onclick=()=>{qi=0;score=0;$('nextQuestion').onclick=nextQuiz;renderQuiz()};return}qi++;renderQuiz()};
+function nextQuiz(){if(qi===questions.length-1){$('nextQuestion').onclick=()=>{qi=0;score=0;renderQuiz()}}else{qi++;renderQuiz()}}
+renderDashboard();renderBudget();renderTransactions();renderProjects();renderQuiz();
 </script>
 </body></html>
