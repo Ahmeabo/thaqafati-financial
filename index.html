@@ -23,6 +23,8 @@
 .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-card h3{margin:0;font-size:14px}.project-card p{font-size:11px;color:var(--muted)}.project-metrics{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:11px}
 .lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lesson-card{position:relative;overflow:hidden}.lesson-no{font-size:10px;color:var(--green);font-weight:bold}.lesson-card h3{font-size:14px;margin:9px 0}.lesson-card p{font-size:11px;color:var(--muted);min-height:50px}.lesson-card .btn{margin-top:10px}.quiz-box{max-width:700px}.answer{display:block;width:100%;text-align:right;border:1px solid var(--line);background:#fff;padding:12px;border-radius:10px;margin:8px 0;font-size:12px}.answer:hover{border-color:var(--green)}.answer.correct{background:#e8f5ef;border-color:var(--green)}.answer.wrong{background:#fff0ef;border-color:var(--red)}
 .notice{padding:12px 14px;background:#fff9e9;border:1px solid #f4e6bd;border-radius:10px;color:#8b6823;font-size:11px;margin-top:15px}
+.help-btn{border:1px solid #cfe8df;background:#f0faf6;color:#147b63;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:bold}.help-btn:hover{background:#e2f5ed}.help-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.guide-card{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(110deg,#e9f6f1,#fff);border:1px solid #d9eee6;border-radius:14px;padding:15px 18px;margin:0 0 18px}.guide-card b{font-size:13px}.guide-card p{font-size:11px;color:var(--muted);margin:3px 0 0}.guide-actions{display:flex;gap:8px;flex-wrap:wrap}.modal-backdrop{position:fixed;inset:0;background:#0b2034a8;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.guide-modal{width:min(520px,100%);background:white;border-radius:18px;padding:23px;box-shadow:0 25px 80px #07182745}.guide-modal h2{font-size:19px;margin:0 0 8px}.guide-modal p{font-size:13px;color:#586b7d;line-height:1.9}.guide-modal .modal-actions{display:flex;justify-content:space-between;gap:9px;margin-top:20px}.guide-modal .modal-actions button{min-width:100px}.guide-progress{height:6px;background:#edf2f5;border-radius:20px;overflow:hidden;margin:15px 0}.guide-progress i{display:block;height:100%;background:var(--green);transition:width .2s}.help-example{background:#f3f7f9;border-radius:10px;padding:12px;font-size:12px;color:#42576a;margin-top:12px;line-height:1.8}.inline-help{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.8}
+@media(max-width:520px){.guide-card{align-items:flex-start;flex-direction:column}.guide-actions{width:100%}.guide-actions button{flex:1}}
 .overlay{display:none;position:fixed;inset:0;background:#07182780;z-index:25}.overlay.show{display:block}
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.project-grid,.lesson-grid{grid-template-columns:repeat(2,1fr)}.content{padding:22px}}
 @media(max-width:760px){.sidebar{transform:translateX(105%);width:275px}.sidebar.open{transform:translateX(0)}.main{margin-right:0;width:100%}.menu-btn{display:inline-block}.topbar{height:65px;padding:0 15px}.content{padding:19px 14px 40px}.top-title{font-size:14px}.top-sub{font-size:9px}.user-chip{padding:5px 8px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:21px}}
@@ -48,10 +50,11 @@
 </aside>
 <div class="overlay" id="overlay"></div>
 <main class="main">
-<header class="topbar"><div class="top-right"><button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button><div><div class="top-title" id="topTitle">لوحة التحكم</div><div class="top-sub">مساحتك لتنظيم قراراتك المالية</div></div></div><div class="user-chip"><div class="avatar">أ</div><span class="user-name">مساحة تجريبية شخصية</span></div></header>
+<header class="topbar"><div class="top-right"><button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button><div><div class="top-title" id="topTitle">لوحة التحكم</div><div class="top-sub">مساحتك لتنظيم قراراتك المالية</div></div></div><div class="user-chip"><div class="avatar">أ</div><span class="user-name">مساحة تجريبية شخصية</span></div><button class="help-btn" id="openGuide">؟ دليل الاستخدام</button></header>
 <div class="content">
 <section class="page active" id="page-dashboard">
- <div class="page-head"><div><div class="eyebrow">نظرة عامة</div><h1>أهلاً بك في ثقافتي المالية</h1><p>تابع وضعك المالي واتخذ قرارات أكثر وعياً.</p></div><button class="btn" data-open="transactions">＋ إضافة حركة مالية</button></div>
+ <div class="page-head"><div><div class="eyebrow">نظرة عامة</div><h1>أهلاً بك في ثقافتي المالية</h1><p>تابع وضعك المالي واتخذ قرارات أكثر وعياً.</p></div><div class="guide-actions"><button class="help-btn" data-help="dashboard">؟ كيف أقرأ هذه الصفحة؟</button><button class="btn" data-open="transactions">＋ إضافة حركة مالية</button></div></div>
+ <div class="guide-card"><div><b>أول مرة تستخدم المنصة؟ ابدأ بخطوات بسيطة.</b><p>سجّل دخلك ومصروفاتك، ثم راقب الرصيد وتعلّم أساسيات التخطيط المالي.</p></div><div class="guide-actions"><button class="btn light" id="startTour">ابدأ الجولة التعريفية</button><button class="btn outline" data-open="academy">اذهب إلى الأكاديمية</button></div></div>
  <div class="grid stats">
   <div class="card"><div class="stat-top">إجمالي الدخل <span class="stat-icon">↗</span></div><div class="stat-value" id="statIncome">0.00 د.أ</div><div class="stat-foot">مجموع الحركات المسجلة</div></div>
   <div class="card"><div class="stat-top">إجمالي المصروفات <span class="stat-icon" style="background:#fff0ef">↘</span></div><div class="stat-value" id="statExpense">0.00 د.أ</div><div class="stat-foot">مجموع المصروفات المسجلة</div></div>
@@ -69,7 +72,8 @@
  </div></div>
 </section>
 <section class="page" id="page-transactions">
- <div class="page-head"><div><div class="eyebrow">إدارة الأموال</div><h1>الدخل والمصروفات</h1><p>سجل حركاتك المالية وراجع تفاصيلها في مكان واحد.</p></div><button class="btn" id="showTransactionForm">＋ إضافة حركة</button></div>
+ <div class="page-head"><div><div class="eyebrow">إدارة الأموال</div><h1>الدخل والمصروفات</h1><p>سجل حركاتك المالية وراجع تفاصيلها في مكان واحد.</p></div><div class="guide-actions"><button class="help-btn" data-help="transactions">؟ شرح القسم</button><button class="btn" id="showTransactionForm">＋ إضافة حركة</button></div></div>
+ <p class="inline-help">هنا تسجل كل مبلغ يدخل إليك أو تدفعه. استخدم التصنيف لتعرف أين يأتي المال وأين يُنفق.</p>
  <div class="card form-card" id="transactionForm" hidden><div class="card-title"><h3>حركة مالية جديدة</h3><button class="btn outline" id="hideTransactionForm">إغلاق</button></div>
   <form id="txForm" class="form-grid">
    <div class="field"><label>نوع الحركة</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div>
@@ -84,7 +88,8 @@
  <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظات</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="txTable"></tbody></table></div><div id="txEmpty" class="empty">لا توجد حركات مالية بعد. أضف أول حركة لتبدأ المتابعة.</div></div>
 </section>
 <section class="page" id="page-budget">
- <div class="page-head"><div><div class="eyebrow">التخطيط المالي</div><h1>الموازنات المالية</h1><p>خطط لدخلك الشهري وراقب توزيع احتياجاتك ورغباتك وادخارك.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">التخطيط المالي</div><h1>الموازنات المالية</h1><p>خطط لدخلك الشهري وراقب توزيع احتياجاتك ورغباتك وادخارك.</p></div><button class="help-btn" data-help="budget">؟ كيف أعد موازنة؟</button></div>
+ <p class="inline-help">الموازنة خطة مسبقة لتوزيع دخلك. اكتب الدخل المتوقع ثم وزّعه على الاحتياجات والرغبات والادخار. يجب ألا يتجاوز مجموعها دخلك.</p>
  <div class="grid dashboard-grid">
   <div class="card"><div class="card-title"><h3>إنشاء موازنة شهرية</h3></div><form id="budgetForm" class="form-grid">
    <div class="field wide"><label>الدخل الشهري المتوقع (د.أ)</label><input id="bIncome" type="number" min="0" step=".01" required placeholder="مثال: 800"></div>
@@ -98,7 +103,8 @@
  <div class="notice">قاعدة 50-30-20 هي قاعدة إرشادية للتخطيط وليست قاعدة إلزامية. عدّل النسب بما يناسب ظروفك وأولوياتك.</div>
 </section>
 <section class="page" id="page-projects">
- <div class="page-head"><div><div class="eyebrow">إدارة الأعمال</div><h1>إدارة المشاريع والأرباح</h1><p>أدخل بيانات مشروعك لتقدير الإيرادات والتكاليف وصافي الربح.</p></div><button class="btn" id="showProjectForm">＋ إضافة مشروع</button></div>
+ <div class="page-head"><div><div class="eyebrow">إدارة الأعمال</div><h1>إدارة المشاريع والأرباح</h1><p>أدخل بيانات مشروعك لتقدير الإيرادات والتكاليف وصافي الربح.</p></div><div class="guide-actions"><button class="help-btn" data-help="projects">؟ شرح الحسابات</button><button class="btn" id="showProjectForm">＋ إضافة مشروع</button></div></div>
+ <p class="inline-help">أدخل إيرادات المشروع ثم جميع تكاليفه. سيحسب الموقع الفرق بين الإيرادات والتكاليف لتقدير الربح أو الخسارة.</p>
  <div class="card form-card" id="projectForm" hidden><div class="card-title"><h3>بيانات المشروع</h3><button class="btn outline" id="hideProjectForm">إغلاق</button></div>
   <form id="projForm" class="form-grid">
    <div class="field wide"><label>اسم المشروع</label><input id="pName" required placeholder="اسم المشروع أو النشاط"></div>
@@ -112,7 +118,8 @@
  <div class="grid project-grid" id="projectList" style="margin-top:16px"></div><div id="projectEmpty" class="empty card">لا توجد مشاريع مسجلة. أضف مشروعك الأول لبدء حساب الأرباح.</div>
 </section>
 <section class="page" id="page-academy">
- <div class="page-head"><div><div class="eyebrow">تعلم وطبّق</div><h1>أكاديمية الثقافة المالية</h1><p>تعرف على المفاهيم المالية الأساسية خطوة بخطوة.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">تعلم وطبّق</div><h1>أكاديمية الثقافة المالية</h1><p>تعرف على المفاهيم المالية الأساسية خطوة بخطوة.</p></div><button class="help-btn" data-help="academy">؟ كيف أستفيد من الأكاديمية؟</button></div>
+ <p class="inline-help">ابدأ بالمحور الأول، واقرأ الدرس ثم انتقل إلى الاختبارات لمراجعة ما تعلمته. الدروس تمهيدية ومصممة بلغة مبسطة.</p>
  <div class="grid lesson-grid" id="lessonList"></div>
  <div class="notice">المحتوى التعليمي في هذه النسخة تمهيدي، ويمكن توسيعه بدروس وأنشطة تفصيلية ضمن مراحل تطوير المنصة.</div>
 </section>
@@ -126,6 +133,7 @@
 </section>
 </div>
 <footer style="padding:0 32px 25px;text-align:center;color:#8795a3;font-size:10px">ثقافتي المالية © 2026 — منصة مجانية للتعلم والإدارة المالية</footer>
+<div class="modal-backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideTitle"><div class="guide-modal"><div class="eyebrow" id="guideKicker">دليل المبتدئين</div><h2 id="guideTitle">مرحباً بك في ثقافتي المالية</h2><div class="guide-progress"><i id="guideProgress" style="width:25%"></i></div><p id="guideText"></p><div class="help-example" id="guideExample"></div><div class="modal-actions"><button class="btn outline" id="guideSkip">إغلاق</button><button class="btn" id="guideNext">ابدأ</button></div></div></div>
 </main></div>
 <script>
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-JO',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.أ';
@@ -158,6 +166,14 @@ let qi=0,score=0,answered=false;
 function renderQuiz(){let q=questions[qi];$('quizCounter').textContent='السؤال '+(qi+1)+' من '+questions.length;$('quizScore').textContent='الإجابات الصحيحة: '+score;$('quizQuestion').textContent=q[0];$('quizAnswers').innerHTML=q[1].map((a,i)=>'<button class="answer" data-answer="'+i+'">'+a+'</button>').join('');$('quizFeedback').hidden=true;$('nextQuestion').hidden=true;answered=false;document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;let correct=Number(b.dataset.answer)===q[2];if(correct)score++;document.querySelectorAll('[data-answer]').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===q[2])x.classList.add('correct')});if(!correct)b.classList.add('wrong');$('quizFeedback').textContent=(correct?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+q[3];$('quizFeedback').hidden=false;$('quizScore').textContent='الإجابات الصحيحة: '+score;$('nextQuestion').hidden=false;$('nextQuestion').textContent=qi===questions.length-1?'عرض النتيجة':'السؤال التالي'})}
 $('nextQuestion').onclick=()=>{if(qi===questions.length-1){$('quizQuestion').textContent='أكملت الاختبار! نتيجتك '+score+' من '+questions.length;$('quizAnswers').innerHTML='';$('quizFeedback').textContent=score>=4?'أحسنت! لديك فهم جيد للمفاهيم الأساسية.':'واصل التعلم والمحاولة، فالممارسة تعزز فهمك.';$('nextQuestion').textContent='إعادة الاختبار';$('nextQuestion').hidden=false;$('nextQuestion').onclick=()=>{qi=0;score=0;$('nextQuestion').onclick=nextQuiz;renderQuiz()};return}qi++;renderQuiz()};
 function nextQuiz(){if(qi===questions.length-1){$('nextQuestion').onclick=()=>{qi=0;score=0;renderQuiz()}}else{qi++;renderQuiz()}}
+const helpContent={dashboard:{title:'فهم لوحة التحكم',text:'هذه الصفحة تلخص وضعك المالي من البيانات التي تسجلها بنفسك. إجمالي الدخل هو مجموع الأموال الداخلة، وإجمالي المصروفات هو مجموع ما دفعته، والرصيد الصافي هو الفرق بينهما.',example:'مثال: إذا سجلت دخلاً قدره 500 د.أ ومصروفات قدرها 320 د.أ، فسيظهر رصيد صافٍ قدره 180 د.أ.'},transactions:{title:'طريقة تسجيل الدخل والمصروفات',text:'اضغط «إضافة حركة»، واختر دخل إذا استلمت مالاً أو مصروف إذا دفعت مالاً. أدخل المبلغ والتصنيف والتاريخ، ثم احفظ. يمكنك تعديل سجلّك بالحذف وإعادة الإدخال.',example:'مثال دخل: راتب 450 د.أ. مثال مصروف: طعام 25 د.أ. سجّل كل حركة مرة واحدة لتكون النتائج دقيقة.'},budget:{title:'كيف تنشئ موازنة؟',text:'أدخل دخلك الشهري المتوقع، ثم وزّعه على الاحتياجات الأساسية مثل السكن والطعام، والرغبات مثل الترفيه، والادخار. إذا تجاوز مجموع التوزيع دخلك فسيظهر المتبقي بالسالب.',example:'مثال: دخل 600 د.أ، احتياجات 300، رغبات 180، ادخار 120. مجموع التوزيع 600 د.أ والمتبقي صفر.'},projects:{title:'فهم أرباح المشروع',text:'الإيرادات هي الأموال الناتجة عن البيع أو تقديم الخدمة. التكاليف تشمل المواد والإنتاج والمصاريف التشغيلية والتكاليف الثابتة. الربح المبسط هو الإيرادات ناقص مجموع التكاليف.',example:'مثال: إيرادات 1,000 د.أ وتكاليف إجمالية 700 د.أ؛ صافي الربح المبسط 300 د.أ.'},academy:{title:'طريقة استخدام الأكاديمية',text:'ابدأ بالدروس بالترتيب، واضغط «ابدأ الدرس» لقراءة شرح المفهوم. بعد ذلك انتقل إلى الاختبارات لقياس فهمك. يمكنك العودة إلى الدروس في أي وقت.',example:'نصيحة: جرّب تطبيق كل مفهوم على أرقام افتراضية قبل إدخال بياناتك الحقيقية.'}};
+function showHelp(key){const h=helpContent[key];if(!h)return;$('guideKicker').textContent='مركز المساعدة';$('guideTitle').textContent=h.title;$('guideText').textContent=h.text;$('guideExample').textContent=h.example;$('guideProgress').style.width='100%';$('guideNext').hidden=true;$('guideBackdrop').classList.add('show')}
+document.querySelectorAll('[data-help]').forEach(b=>b.addEventListener('click',()=>showHelp(b.dataset.help)));
+const tour=[{title:'مرحباً بك في ثقافتي المالية',text:'هذه المنصة تساعدك على فهم أموالك وتنظيمها. يمكنك استخدام الأدوات المالية والتعلم من الأكاديمية مجاناً.',example:'لن تحتاج إلى خبرة محاسبية؛ ابدأ خطوة بخطوة.'},{title:'سجّل دخلك ومصروفاتك',text:'من قسم الدخل والمصروفات، أضف الأموال التي تستلمها والمبالغ التي تنفقها. اختر التصنيف والتاريخ لكل حركة.',example:'مثال: راتب 500 د.أ، ثم مصروف طعام 20 د.أ.'},{title:'خطط لميزانيتك ومشاريعك',text:'استخدم الموازنات لتوزيع دخلك قبل إنفاقه، وقسم المشاريع لتقدير الإيرادات والتكاليف والربح.',example:'الموازنة تخطط للمستقبل، وسجل الحركات يتابع ما حدث فعلاً.'},{title:'تعلّم واختبر نفسك',text:'في الأكاديمية ستجد دروساً مبسطة، وفي الاختبارات تستطيع مراجعة المفاهيم. اضغط علامة الاستفهام في الأقسام للحصول على شرح خاص بها.',example:'بياناتك في هذه النسخة تُحفظ محلياً على المتصفح والجهاز الذي تستخدمه.'}];
+let tourIndex=0;function renderTour(){const t=tour[tourIndex];$('guideKicker').textContent='الجولة التعريفية • '+(tourIndex+1)+' من '+tour.length;$('guideTitle').textContent=t.title;$('guideText').textContent=t.text;$('guideExample').textContent=t.example;$('guideProgress').style.width=((tourIndex+1)/tour.length*100)+'%';$('guideNext').textContent=tourIndex===tour.length-1?'إنهاء الجولة':'التالي';$('guideNext').hidden=false;$('guideBackdrop').classList.add('show')}
+function closeGuide(){ $('guideBackdrop').classList.remove('show');$('guideNext').hidden=false;try{localStorage.setItem('thaqafatiGuideSeen','1')}catch(e){}}
+$('openGuide').onclick=()=>{tourIndex=0;renderTour()};$('startTour').onclick=()=>{tourIndex=0;renderTour()};$('guideNext').onclick=()=>{if(tourIndex<tour.length-1){tourIndex++;renderTour()}else closeGuide()};$('guideSkip').onclick=closeGuide;$('guideBackdrop').addEventListener('click',e=>{if(e.target===$('guideBackdrop'))closeGuide()});
+try{if(!localStorage.getItem('thaqafatiGuideSeen')){tourIndex=0;renderTour()}}catch(e){}
 renderDashboard();renderBudget();renderTransactions();renderProjects();renderQuiz();
 </script>
 </body></html>
