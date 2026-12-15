@@ -31,26 +31,62 @@
 .dashboard-insights{grid-template-columns:1fr}.dashboard-project-row{grid-template-columns:1fr 1fr}.dashboard-project-row span:last-child{grid-column:1/-1}@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.project-grid,.lesson-grid{grid-template-columns:repeat(2,1fr)}.content{padding:22px}}
 @media(max-width:760px){.sidebar{transform:translateX(105%);width:275px}.sidebar.open{transform:translateX(0)}.main{margin-right:0;width:100%}.menu-btn{display:inline-block}.topbar{height:65px;padding:0 15px}.content{padding:19px 14px 40px}.top-title{font-size:14px}.top-sub{font-size:9px}.user-chip{padding:5px 8px}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:21px}}
 @media(max-width:480px){.tool-grid{grid-template-columns:1fr}.stats{gap:9px}.card{padding:13px}.stat-value{font-size:20px}.stat-top{font-size:10px}.stat-icon{width:30px;height:30px}.quick-grid,.project-grid,.lesson-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.toolbar .field{width:100%}.chart{gap:6px}.user-chip .user-name{display:none}}
+
+/* Usability refinement: consistent focus, touch targets and clearer navigation */
+:focus-visible{outline:3px solid #159879!important;outline-offset:3px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.sidebar{overflow-y:auto;overscroll-behavior:contain}
+.nav-label{font-weight:700;letter-spacing:0}
+.nav{gap:4px}
+.nav button{min-height:44px;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button:active{transform:scale(.985)}
+.nav button span{flex:0 0 23px}
+.nav button.active{font-weight:700;background:#ffffff20}
+.card{transition:box-shadow .18s ease,border-color .18s ease}
+.quick{min-height:76px;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.quick:hover{border-color:#b7dfd1;box-shadow:0 8px 22px #17324b10;transform:translateY(-1px)}
+.field label{font-weight:700;color:#526579}
+.field input,.field select,.field textarea{min-height:42px}
+.btn,.help-btn{min-height:40px;transition:filter .18s ease,transform .18s ease}
+.btn:active,.help-btn:active{transform:translateY(1px)}
+.table-wrap{-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+ .sidebar{padding-top:16px}
+ .sidebar.open{box-shadow:-14px 0 36px #07182730}
+ .nav button{min-height:47px;font-size:13px}
+ .topbar{gap:8px}
+ .topbar>.help-btn{padding:7px 9px;font-size:10px;white-space:nowrap}
+ .content{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="brandmark">ث</div><div><b>ثقافتي المالية</b><small>افهم مالك، خطّط لمستقبلك</small></div></div>
- <div class="nav-label">القائمة الرئيسية</div>
- <nav class="nav">
-  <button class="active" data-page="dashboard"><span>▦</span>لوحة التحكم</button>
+ <div class="nav-label">الرئيسية وإدارة المال</div>
+ <nav class="nav" aria-label="الرئيسية وإدارة المال">
+  <button class="active" data-page="dashboard" aria-current="page"><span>▦</span>لوحة التحكم</button>
   <button data-page="transactions"><span>↕</span>الدخل والمصروفات</button>
   <button data-page="budget"><span>▤</span>الموازنات المالية</button>
   <button data-page="projects"><span>▣</span>إدارة المشاريع</button>
+ </nav>
+ <div class="nav-label">التعلم والتطوير</div>
+ <nav class="nav" aria-label="التعلم والتطوير">
   <button data-page="training"><span>▣</span>دليل التدريب والتطبيق</button>
   <button data-page="academy"><span>▧</span>أكاديمية الثقافة المالية</button>
   <button data-page="quiz"><span>✓</span>الاختبارات</button>
+ </nav>
+ <div class="nav-label">الأدوات والمساعدة</div>
+ <nav class="nav" aria-label="الأدوات والمساعدة">
   <button data-page="calculators"><span>∑</span>الحاسبات المالية</button>
   <button data-page="backup"><span>⇧</span>النسخ الاحتياطي والتقارير</button>
+  <button data-page="about"><span>ⓘ</span>عن المنصة</button>
  </nav>
- <div class="nav-label">معلومات</div>
- <nav class="nav"><button data-page="about"><span>ⓘ</span>عن المنصة</button></nav>
  <div class="side-foot">منصة تعليمية مجانية<br>إعداد وتطوير وإشراف: أحمد محمد الأحمد</div>
 </aside>
 <div class="overlay" id="overlay"></div>
@@ -182,10 +218,11 @@ const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString(
 let data=window.AppStorage.load();
 function persist(){try{window.AppStorage.save(data)}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
 const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',calculators:'الحاسبات المالية',backup:'النسخ الاحتياطي والتقارير',about:'عن المنصة',training:'دليل التدريب والتطبيق'};
-function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects();if(key==='calculators'){renderSalary();renderCompound()}}
+function closeMobileMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show');$('menuBtn').setAttribute('aria-expanded','false')}
+function openPage(key){const target=$('page-'+key);if(!target)return;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));target.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>{const active=b.dataset.page===key;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('topTitle').textContent=titles[key]||'ثقافتي المالية';closeMobileMenu();window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects();if(key==='calculators'){renderSalary();renderCompound()}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
-$('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=()=>{$('sidebar').classList.remove('open');$('overlay').classList.remove('show')};
+$('menuBtn').setAttribute('aria-expanded','false');$('menuBtn').onclick=()=>{const opening=!$('sidebar').classList.contains('open');$('sidebar').classList.toggle('open',opening);$('overlay').classList.toggle('show',opening);$('menuBtn').setAttribute('aria-expanded',String(opening))};$('overlay').onclick=closeMobileMenu;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMobileMenu()});
 function totals(){let inc=data.transactions.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),exp=data.transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);return{inc,exp,bal:inc-exp}}
 function dashboardTransactions(){const mode=$('dashboardPeriod')?.value||'6';if(mode==='all')return data.transactions.slice();const now=new Date(),start=mode==='month'?new Date(now.getFullYear(),now.getMonth(),1):new Date(now.getFullYear(),now.getMonth()-Number(mode)+1,1);return data.transactions.filter(x=>{const d=new Date((x.date||'')+'T00:00:00');return !isNaN(d)&&d>=start&&d<=now})}
 function renderDashboard(){const rows=dashboardTransactions(),inc=rows.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),exp=rows.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0),bal=inc-exp,t={inc,exp,bal};$('statIncome').textContent=money(inc);$('statExpense').textContent=money(exp);$('statBalance').textContent=money(bal);$('statBalance').className='stat-value '+(bal<0?'red':'green');$('statProjects').textContent=data.projects.length;const mode=$('dashboardPeriod')?.value||'6';$('dashboardPeriodNote').textContent=mode==='all'?'تعرض المؤشرات جميع الحركات المسجلة.':mode==='month'?'تعرض المؤشرات الحركات المسجلة منذ بداية الشهر.':'تعرض المؤشرات الحركات المسجلة خلال آخر '+mode+' أشهر.';let months=[];const now=new Date(),oldest=data.transactions.reduce((m,x)=>{const d=new Date((x.date||'')+'T00:00:00');return !isNaN(d)&&d<m?d:m},now),count=mode==='month'?1:mode==='3'?3:mode==='6'?6:Math.max(1,(now.getFullYear()-oldest.getFullYear())*12+now.getMonth()-oldest.getMonth()+1);for(let i=count-1;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let mi=rows.filter(x=>x.type==='income'&&String(x.date||'').startsWith(key)).reduce((s,x)=>s+Number(x.amount||0),0),me=rows.filter(x=>x.type==='expense'&&String(x.date||'').startsWith(key)).reduce((s,x)=>s+Number(x.amount||0),0);months.push({label:d.toLocaleDateString('ar-JO',{month:'short'}),inc:mi,exp:me})}let max=Math.max(1,...months.flatMap(x=>[x.inc,x.exp]));$('dashboardChartLabel').textContent=(mode==='all'?'كل الفترة':mode==='month'?'هذا الشهر':'آخر '+mode+' أشهر')+' • دينار أردني';$('overviewChart').style.minWidth=mode==='all'&&count>8?(count*48)+'px':'0';$('overviewChart').innerHTML=months.map(m=>'<div class="bar-col"><div class="bar-pair"><i class="bar" style="height:'+Math.max(2,m.inc/max*100)+'%"></i><i class="bar exp" style="height:'+Math.max(2,m.exp/max*100)+'%"></i></div><small>'+m.label+'</small></div>').join('');let groups={};rows.filter(x=>x.type==='expense').forEach(x=>groups[x.category||'غير مصنف']=(groups[x.category||'غير مصنف']||0)+Number(x.amount||0));let entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('expenseBreakdown').innerHTML=entries.length?entries.map(([k,v])=>'<div class="progress-row"><div class="progress-label"><span>'+esc(k)+'</span><b>'+money(v)+'</b></div><div class="progress"><i style="width:'+Math.max(2,v/Math.max(1,exp)*100)+'%"></i></div></div>').join(''):'<div class="empty">لا توجد مصروفات مسجلة ضمن الفترة.</div>';const recent=rows.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);$('dashboardRecent').innerHTML=recent.map(x=>'<tr><td>'+esc(x.date||'—')+'</td><td>'+esc(x.note||x.category||'—')+'</td><td class="'+(x.type==='income'?'green':'red')+'">'+(x.type==='income'?'+':'−')+money(x.amount)+'</td></tr>').join('');$('dashboardRecentEmpty').hidden=recent.length>0;const budget=data.budgets[0],savingRate=inc>0?Math.max(0,bal)/inc*100:0;let health='<div class="dashboard-health-item"><span>نسبة الفائض من الدخل</span><b class="'+(bal>=0?'green':'red')+'">'+(inc?Math.round(bal/inc*100):0)+'%</b></div><div class="dashboard-health-item"><span>عدد الحركات خلال الفترة</span><b>'+rows.length+'</b></div><div class="dashboard-health-item"><span>أعلى بند مصروفات</span><b>'+ (entries.length?esc(entries[0][0])+' · '+money(entries[0][1]):'لا يوجد')+'</b></div>';if(budget){const spent=Number(budget.needs||0)+Number(budget.wants||0)+Number(budget.save||0),remaining=Number(budget.income||0)-spent;health+='<div class="dashboard-health-item"><span>المتبقي في آخر موازنة محفوظة</span><b class="'+(remaining>=0?'green':'red')+'">'+money(remaining)+'</b></div>'}health+='<div class="dashboard-alert '+(bal>=0?'good':'')+'">'+(rows.length?(bal<0?'تنبيه: المصروفات أعلى من الدخل خلال الفترة المحددة.':'الوضع موجب خلال الفترة المحددة؛ استمر بتسجيل الحركات بانتظام.'):'ابدأ بإضافة الحركات المالية حتى تظهر مؤشراتك وتنبيهاتك هنا.')+'</div>';$('dashboardHealth').innerHTML=health;const projects=data.projects.slice(0,5);$('dashboardProjectSummary').innerHTML=projects.length?projects.map(p=>{const pr=data.transactions.filter(x=>String(x.projectId||'')===String(p.id)),pi=pr.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0),pe=pr.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);return '<div class="dashboard-project-row"><b>'+esc(p.name)+'</b><span>الدخل: '+money(pi)+'</span><span>الصافي: <b class="'+(pi-pe>=0?'green':'red')+'">'+money(pi-pe)+'</b></span></div>'}).join(''):'<div class="empty">لم تسجل مشاريع بعد. أضف مشروعاً لبدء متابعة نتائجه.</div>'}
