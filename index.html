@@ -79,7 +79,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .card{border-radius:17px;border-color:#e5ebe5;box-shadow:0 8px 26px #163b2e0a}
 .stat-icon,.quick .qico{background:var(--green2);color:var(--green);border:1px solid #dcebe0}
 .stat-icon{font-size:0}
-.stat-icon .ui-icon{width:18px;height:18px;stroke:currentColor}
+.stat-icon .ui-icon,.quick .qico .ui-icon{width:18px;height:18px;stroke:currentColor}
 .stat-value{color:#183d32}
 .dashboard-filter{border-color:#e2e9e2}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c69b4520}
@@ -161,9 +161,9 @@ th{background:#f3f6f1;color:#53685d}
  </div>
  <div class="card dashboard-project-summary"><div class="card-title"><h3>لمحة عن المشاريع</h3><button class="help-btn" data-open="projects">إدارة المشاريع</button></div><div id="dashboardProjectSummary"><div class="empty">لم تسجل مشاريع بعد.</div></div></div>
  <div class="card"><div class="card-title"><h3>ابدأ من هنا</h3><small>اختصارات سريعة</small></div><div class="grid quick-grid">
-  <button class="quick" data-open="transactions"><span class="qico">＋</span><span><b>سجل دخلاً أو مصروفاً</b><small>أضف حركة مالية جديدة</small></span></button>
-  <button class="quick" data-open="budget"><span class="qico">▤</span><span><b>خطط لموازنتك</b><small>حدد دخلك ووزع نفقاتك</small></span></button>
-  <button class="quick" data-open="projects"><span class="qico">▣</span><span><b>تابع مشروعك</b><small>احسب الإيرادات والتكاليف</small></span></button>
+  <button class="quick" data-open="transactions"><span class="qico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><span><b>سجل دخلاً أو مصروفاً</b><small>أضف حركة مالية جديدة</small></span></button>
+  <button class="quick" data-open="budget"><span class="qico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 14h4m-4 3h7"/></svg></span><span><b>خطط لموازنتك</b><small>حدد دخلك ووزع نفقاتك</small></span></button>
+  <button class="quick" data-open="projects"><span class="qico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg></span><span><b>تابع مشروعك</b><small>احسب الإيرادات والتكاليف</small></span></button>
  </div></div>
 </section>
 <section class="page" id="page-transactions">
