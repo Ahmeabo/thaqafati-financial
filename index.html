@@ -43,6 +43,7 @@
   <button data-page="transactions"><span>↕</span>الدخل والمصروفات</button>
   <button data-page="budget"><span>▤</span>الموازنات المالية</button>
   <button data-page="projects"><span>▣</span>إدارة المشاريع</button>
+  <button data-page="training"><span>▣</span>دليل التدريب والتطبيق</button>
   <button data-page="academy"><span>▧</span>أكاديمية الثقافة المالية</button>
   <button data-page="quiz"><span>✓</span>الاختبارات</button>
   <button data-page="calculators"><span>∑</span>الحاسبات المالية</button>
@@ -138,6 +139,7 @@
   <div class="card tool-card"><h3>حاسبة الفائدة المركبة والادخار</h3><p>قدّر نمو مدخراتك مع إيداع شهري وعائد سنوي افتراضي.</p><div class="grid form-grid"><div class="field"><label>المبلغ الابتدائي (د.أ)</label><input id="compoundPrincipal" type="number" min="0" value="1000" step=".01"></div><div class="field"><label>الإيداع الشهري (د.أ)</label><input id="compoundMonthly" type="number" min="0" value="50" step=".01"></div><div class="field"><label>العائد السنوي %</label><input id="compoundRate" type="number" min="0" max="100" value="5" step=".1"></div><div class="field"><label>المدة بالسنوات</label><input id="compoundYears" type="number" min="1" max="60" value="10"></div></div><div class="tool-result" id="compoundResult" aria-live="polite"></div><canvas class="calc-chart" id="compoundChart" height="190" aria-label="رسم نمو المدخرات"></canvas><p class="risk-note">حساب توضيحي بافتراض عائد ثابت مركب شهرياً وإيداع في نهاية كل شهر. العوائد الفعلية غير مضمونة وقد تختلف.</p></div>
  </div>
 </section>
+<section class="page" id="page-training"><div class="page-head"><div><div class="eyebrow">محتوى مستند إلى دليل المشارك 2026</div><h1>دليل التدريب والتطبيق</h1><p>تعلّم المفهوم، طبّقه، واحتفظ بنتائجك على جهازك.</p></div></div><div id="trainingRoot"></div></section>
 <section class="page" id="page-backup"><div class="page-head"><div><div class="eyebrow">حماية بياناتك</div><h1>النسخ الاحتياطي والتقارير</h1><p>احتفظ بنسخة من بياناتك وانقلها إلى جهاز أو متصفح آخر.</p></div><button class="help-btn" data-help="backup">؟ كيف أستخدم النسخ الاحتياطي؟</button></div>
  <div class="grid dashboard-grid"><div class="card"><div class="card-title"><h3>نسخ البيانات واستعادتها</h3></div><p class="inline-help">نزّل نسخة JSON تشمل الحركات والموازنات والمشاريع. عند الاستعادة ستُستبدل البيانات الحالية على هذا المتصفح بالبيانات الموجودة في الملف.</p><div class="backup-actions"><button class="btn" id="exportBackup">تنزيل نسخة JSON</button><button class="btn outline" id="importBackupBtn">استعادة من ملف</button><input class="file-input" type="file" id="importBackupFile" accept=".json,application/json"></div><div class="tool-result" id="backupStatus" aria-live="polite">لم يتم إنشاء نسخة احتياطية بعد.</div></div>
  <div class="card"><div class="card-title"><h3>تصدير التقارير</h3></div><p class="inline-help">صدّر ملخصاً لحساباتك أو تقرير الحركات المالية بصيغة CSV، أو اطبع تقريراً منظماً واحفظه PDF من نافذة الطباعة.</p><div class="backup-actions"><button class="btn light" id="exportSummaryCsv">تصدير ملخص CSV</button><button class="btn light" id="exportTransactionsCsv">تصدير الحركات CSV</button><button class="btn outline" id="printReport">طباعة / حفظ PDF</button></div><div class="tool-result" id="reportStatus">تُنشأ التقارير من البيانات المحفوظة حالياً في هذا المتصفح.</div></div></div>
@@ -155,7 +157,7 @@
 const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('ar-JO',{minimumFractionDigits:2,maximumFractionDigits:2})+' د.أ';
 let data=window.AppStorage.load();
 function persist(){try{window.AppStorage.save(data)}catch(e){alert('تعذر حفظ البيانات في المتصفح. تحقق من مساحة التخزين أو إعدادات الخصوصية.')}} 
-const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',calculators:'الحاسبات المالية',backup:'النسخ الاحتياطي والتقارير',about:'عن المنصة'};
+const titles={dashboard:'لوحة التحكم',transactions:'الدخل والمصروفات',budget:'الموازنات المالية',projects:'إدارة المشاريع',academy:'أكاديمية الثقافة المالية',quiz:'الاختبارات',calculators:'الحاسبات المالية',backup:'النسخ الاحتياطي والتقارير',about:'عن المنصة',training:'دليل التدريب والتطبيق'};
 function openPage(key){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+key).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));$('topTitle').textContent=titles[key];$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(key==='dashboard')renderDashboard();if(key==='transactions')renderTransactions();if(key==='projects')renderProjects();if(key==='calculators'){renderSalary();renderCompound()}}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
@@ -210,6 +212,7 @@ $('printReport').onclick=()=>{$('printReportDate').textContent='تاريخ ال�
 renderSalary();renderCompound();
 renderDashboard();renderBudget();renderTransactions();renderProjects();renderQuiz();
 </script>
+<script src="training.js"></script>
 <script>
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('تعذر تسجيل وضع العمل دون إنترنت:',err)));
